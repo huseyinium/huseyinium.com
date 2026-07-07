@@ -46,7 +46,7 @@ export const EXPERIENCE: ExperienceCompany[] = [
     roles: [
       {
         title: 'Forward Program – McKinsey & Company',
-        period: 'Apr 2026 - Present · 3 mos',
+        period: 'Apr 2026 - Jun 2026 · 3 mos',
         description: '',
       },
     ],

@@ -262,6 +262,14 @@ export const PROJECTS: Project[] = [
     githubUrl: '',
     achievements: [
       {
+        icon: {
+          image: '/logos/svg/global100.svg',
+          alt: 'Best Computer Software of the Year 2026 Award',
+        },
+        tooltip:
+          "Has Been Awarded 'Best Computer Software of the Year 2026, Turkey' award at Global 100 Awards",
+      },
+      {
         icon: { image: '/logos/svg/odtu-teknokent.svg', alt: 'ODTÜ Teknokent' },
         tooltip: 'Accepted to ODTÜ Teknokent',
       },
