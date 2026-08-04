@@ -278,7 +278,7 @@ export function ProjectCard({
                   Live Demo
                 </Button>
               )}
-              {project.githubUrl && (
+              {/*     {project.githubUrl && (
                 <Button
                   render={
                     <Link href={project.githubUrl} target="_blank" rel="noopener noreferrer" />
@@ -298,7 +298,7 @@ export function ProjectCard({
                   />
                   GitHub
                 </Button>
-              )}
+              )} */}
               {project.appStoreUrl && (
                 <Button
                   render={
