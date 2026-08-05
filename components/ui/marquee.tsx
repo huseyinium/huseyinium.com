@@ -1,12 +1,6 @@
 'use client'
 
-import {
-  useRef,
-  useState,
-  type ComponentPropsWithoutRef,
-  type PointerEvent as ReactPointerEvent,
-  type WheelEvent as ReactWheelEvent,
-} from 'react'
+import { useRef, type ComponentPropsWithoutRef, type WheelEvent as ReactWheelEvent } from 'react'
 
 import { cn } from '@/lib/utils'
 
@@ -21,7 +15,7 @@ interface MarqueeProps extends ComponentPropsWithoutRef<'div'> {
    */
   reverse?: boolean
   /**
-   * Whether to pause the animation on hover and let the user scroll/drag freely
+   * Whether to pause the animation on hover and let the user scroll horizontally
    * @default false
    */
   pauseOnHover?: boolean
@@ -51,41 +45,16 @@ export function Marquee({
   ...props
 }: MarqueeProps) {
   const trackRef = useRef<HTMLDivElement>(null)
-  const dragOrigin = useRef<{ pointer: number; scroll: number } | null>(null)
-  const [isDragging, setIsDragging] = useState(false)
   const interactive = pauseOnHover && !vertical
 
   function handleWheel(event: ReactWheelEvent<HTMLDivElement>) {
     const track = trackRef.current
     if (!track) return
-    const delta = Math.abs(event.deltaX) > Math.abs(event.deltaY) ? event.deltaX : event.deltaY
-    if (delta === 0) return
+    // Only hijack the scroll when the gesture is predominantly horizontal
+    // (trackpad shift-scroll / horizontal swipe); let vertical page scroll pass through.
+    if (Math.abs(event.deltaX) <= Math.abs(event.deltaY)) return
     event.preventDefault()
-    track.scrollLeft += delta
-  }
-
-  function handlePointerDown(event: ReactPointerEvent<HTMLDivElement>) {
-    const track = trackRef.current
-    if (!track) return
-    dragOrigin.current = { pointer: event.clientX, scroll: track.scrollLeft }
-    track.setPointerCapture(event.pointerId)
-    setIsDragging(true)
-  }
-
-  function handlePointerMove(event: ReactPointerEvent<HTMLDivElement>) {
-    const track = trackRef.current
-    if (!track || !dragOrigin.current) return
-    track.scrollLeft = dragOrigin.current.scroll - (event.clientX - dragOrigin.current.pointer)
-  }
-
-  function endDrag(event: ReactPointerEvent<HTMLDivElement>) {
-    trackRef.current?.releasePointerCapture(event.pointerId)
-    dragOrigin.current = null
-    setIsDragging(false)
-  }
-
-  function handleMouseLeave() {
-    trackRef.current?.scrollTo({ left: 0, behavior: 'smooth' })
+    track.scrollLeft += event.deltaX
   }
 
   return (
@@ -93,11 +62,6 @@ export function Marquee({
       {...props}
       ref={trackRef}
       onWheel={interactive ? handleWheel : undefined}
-      onPointerDown={interactive ? handlePointerDown : undefined}
-      onPointerMove={interactive ? handlePointerMove : undefined}
-      onPointerUp={interactive ? endDrag : undefined}
-      onPointerLeave={interactive ? endDrag : undefined}
-      onMouseLeave={interactive ? handleMouseLeave : undefined}
       className={cn(
         'group flex gap-(--gap) p-2 [--duration:40s] [--gap:1rem]',
         '[scrollbar-width:none] [&::-webkit-scrollbar]:hidden',
@@ -105,7 +69,7 @@ export function Marquee({
           'flex-row': !vertical,
           'flex-col': vertical,
           'overflow-x-hidden': !interactive,
-          'overflow-x-auto cursor-grab active:cursor-grabbing': interactive,
+          'overflow-x-auto': interactive,
           'overscroll-x-contain': interactive,
         },
         className
@@ -122,7 +86,6 @@ export function Marquee({
               'animate-marquee-vertical flex-col': vertical,
               'group-hover:[animation-play-state:paused]': pauseOnHover,
               '[animation-direction:reverse]': reverse,
-              'pointer-events-none': isDragging,
             })}
           >
             {children}
