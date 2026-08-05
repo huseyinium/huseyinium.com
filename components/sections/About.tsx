@@ -49,7 +49,7 @@ export function About() {
             {[
               {
                 id: 'about-para-builder' as const,
-                text: "I'm Huseyin Karatas, a 22-year-old full-stack engineer and entrepreneur, graduated from METU, Turkiye's top technical university. I've spent the last 5+ years building software products from zero to production.",
+                text: "I'm Huseyin Karatas, a 23-year-old full-stack engineer and entrepreneur, graduated from METU, Turkiye's top technical university. I've spent the last 5+ years building software products from zero to production.",
               },
               {
                 id: 'about-para-builder' as const,
