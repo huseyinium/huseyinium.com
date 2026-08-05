@@ -1,13 +1,17 @@
+'use client'
+
+import { useState } from 'react'
 import Image from 'next/image'
 import Link from 'next/link'
 import { ExternalLink } from 'lucide-react'
-import { EXPERIENCE, type ExperienceRole } from '@/content/experience'
+import { EXPERIENCE, type ExperienceCategory, type ExperienceRole } from '@/content/experience'
+import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
 
 function RoleList({ roles }: { roles: ExperienceRole[] }) {
   return (
     <div className="flex flex-col gap-4">
       {roles.map((role) => (
-        <div key={`${role.title}-${role.period}`} className="border-l border-(--color-border) pl-4">
+        <div key={`${role.title}-${role.period}`}>
           <p className="text-foreground font-medium leading-snug">{role.title}</p>
           <p className="text-xs text-(--color-accent) mt-0.5">{role.period}</p>
           {role.description ? (
@@ -75,7 +79,26 @@ function ExperienceEntry({
   )
 }
 
+const CATEGORY_LABELS: Record<ExperienceCategory, string> = {
+  professional: 'Professional',
+  voluntary: 'Voluntary',
+}
+
+function ExperienceList({ category }: { category: ExperienceCategory }) {
+  const entries = EXPERIENCE.filter((entry) => entry.category === category)
+
+  return (
+    <div className="mx-auto max-w-2xl px-6">
+      {entries.map((entry, index) => (
+        <ExperienceEntry key={entry.company} entry={entry} isLast={index === entries.length - 1} />
+      ))}
+    </div>
+  )
+}
+
 export function Experience() {
+  const [category, setCategory] = useState<ExperienceCategory>('professional')
+
   return (
     <section id="experience" className="py-24 md:py-32">
       <div className="mx-auto px-6 w-full">
@@ -85,6 +108,28 @@ export function Experience() {
         </p>
       </div>
 
+      <Tabs
+        value={category}
+        onValueChange={(value) => setCategory(value as ExperienceCategory)}
+        className="items-center"
+      >
+        <TabsList className="mx-auto mb-12 h-12! w-fit gap-2 rounded-full! px-2!">
+          {(Object.keys(CATEGORY_LABELS) as ExperienceCategory[]).map((key) => (
+            <TabsTrigger
+              key={key}
+              className="cursor-pointer rounded-full! px-4! py-3! data-active:border-(--color-border)! data-active:bg-(--color-bg-elevated)! data-active:text-foreground!"
+              value={key}
+            >
+              {CATEGORY_LABELS[key]}
+            </TabsTrigger>
+          ))}
+        </TabsList>
+        {(Object.keys(CATEGORY_LABELS) as ExperienceCategory[]).map((key) => (
+          <TabsContent key={key} value={key} className="w-full">
+            <ExperienceList category={key} />
+          </TabsContent>
+        ))}
+      </Tabs>
       <div className="relative z-10 text-center mb-12">
         <Link
           href="https://www.linkedin.com/in/huseyinlorakaratas/details/experience"
@@ -93,19 +138,9 @@ export function Experience() {
               border border-(--color-border) text-muted-foreground font-medium px-4 py-2
               hover:border-(--color-accent) hover:text-(--color-accent) transition-colors"
         >
-          View all details
+          View all experience details
           <ExternalLink className="size-4" aria-hidden="true" />
         </Link>
-      </div>
-
-      <div className="mx-auto max-w-2xl px-6">
-        {EXPERIENCE.map((entry, index) => (
-          <ExperienceEntry
-            key={entry.company}
-            entry={entry}
-            isLast={index === EXPERIENCE.length - 1}
-          />
-        ))}
       </div>
     </section>
   )
