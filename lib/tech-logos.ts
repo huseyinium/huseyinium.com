@@ -25,6 +25,7 @@ export const TECH_LOGOS: Record<string, string> = {
   s3: '/logos/svg/aws-s3.svg',
   'aws sqs': '/logos/svg/aws-sqs.svg',
   sqs: '/logos/svg/aws-sqs.svg',
+  html5: '/logos/svg/html5.svg',
 
   // Languages & runtimes
   typescript: '/logos/svg/typescript.svg',

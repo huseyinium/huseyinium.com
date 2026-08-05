@@ -21,6 +21,7 @@ export interface Project {
     | 'personal'
     | 'professional'
     | 'personal-case-study'
+    | 'non-profit-organization'
   scope: ProjectScope
   stack: string[]
   coverImage: string
@@ -138,11 +139,11 @@ export const PROJECTS: Project[] = [
     achievements: [
       {
         icon: { image: '/logos/svg/nvidia.svg', alt: 'NVIDIA' },
-        tooltip: 'Member of the NVIDIA Inception Program',
+        tooltip: 'Accepted to NVIDIA Inception Program',
       },
       {
         icon: { image: '/logos/svg/founder-institute.svg', alt: 'Founder Institute' },
-        tooltip: "Accepted to Founder Institute's Go Beyond Lab 2026",
+        tooltip: 'Became an official Finalist in Go Beyond Lab 2026 by Founder Institute',
       },
     ],
     featured: true,
@@ -775,5 +776,17 @@ export const PROJECTS: Project[] = [
     featured: false,
     startDate: '2023-11',
     endDate: '2023-11',
+  },
+  {
+    id: 'epifanik',
+    title: 'Epifanik',
+    description: 'A versatile education platform on science and art.',
+    category: 'non-profit-organization',
+    scope: 'Backend',
+    stack: ['HTML5', 'CSS', 'Bootstrap'],
+    coverImage: '/images/projects/epifanik.png',
+    featured: false,
+    startDate: '2021-08',
+    endDate: '2023-01',
   },
 ]
