@@ -53,15 +53,15 @@ const SOCIAL_LINKS = [
   },
   {
     label: 'YouTube',
-    href: 'https://www.youtube.com/@huseyinium',
+    href: 'https://www.youtube.com/@huseyinkaratasco',
     icon: <IconYoutube />,
-    handle: '@huseyinium',
+    handle: '@huseyinkaratasco',
   },
   {
     label: 'Instagram',
-    href: 'https://www.instagram.com/huseyinium',
+    href: 'https://www.instagram.com/huseyinkaratas.co',
     icon: <IconInstagram />,
-    handle: 'huseyinium',
+    handle: 'huseyinkaratas.co',
   },
 ]
 
