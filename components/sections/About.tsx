@@ -36,11 +36,11 @@ export function About() {
             viewport={{ once: true }}
           >
             <Image
-              src="/images/my-pp.svg"
-              alt="Huseyin Karatas"
+              src="/images/huseyin-pp.jpg"
+              alt="Hüseyin Karataş"
               width={280}
               height={280}
-              className="w-48 h-48 md:w-70 md:h-70 rounded-full border border-(--color-border)"
+              className="w-48 h-48 md:w-70 md:h-70 rounded-full object-cover border border-(--color-border)"
             />
           </motion.div>
 
@@ -49,11 +49,11 @@ export function About() {
             {[
               {
                 id: 'about-para-builder' as const,
-                text: "I'm Huseyin Karatas, a 23-year-old full-stack engineer and entrepreneur, graduated from METU, Turkiye's top technical university. I've spent the last 5+ years building software products from zero to production.",
+                text: "I'm Hüseyin Karataş, a 23-year-old AI-native entrepreneur and software engineer, graduated from METU, one of Turkiye's top technical universities. I've spent the last 5+ years building software products from zero to production.",
               },
               {
                 id: 'about-para-builder' as const,
-                text: "Across 20+ projects, I've shipped regulated fintech platforms, developer tools, and B2B software with real users and revenue.",
+                text: "Across 20+ projects, I've shipped regulated fintech platforms, developer tools, hackathon projects that won rewards, and B2B software with real users and revenue.",
               },
             ].map((para, i) => (
               <motion.p

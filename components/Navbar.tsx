@@ -62,7 +62,13 @@ export function Navbar() {
       <nav className="flex w-auto items-center justify-between gap-4 rounded-full border border-white/10 bg-black/40 px-4 py-2.5 shadow-lg backdrop-blur-xl md:w-full md:max-w-4xl">
         <Link href="/#" className="flex items-center gap-2 shrink-0">
           {/* TODO: swap for <Image> logo once provided */}
-          <Image src={'/images/my-pp.svg'} alt="Huseyin Karatas PP" width={40} height={40} />
+          <Image
+            src="/images/huseyin-pp.jpg"
+            alt="Hüseyin Karataş"
+            width={40}
+            height={40}
+            className="size-10 rounded-full object-cover"
+          />
           <span className="hidden font-display text-sm font-semibold text-white sm:inline">
             Huseyin Karatas
           </span>
@@ -110,7 +116,13 @@ export function Navbar() {
               onClick={() => setOpen(false)}
               className="flex items-center gap-2 shrink-0"
             >
-              <Image src={'/images/my-pp.svg'} alt="Huseyin Karatas PP" width={40} height={40} />
+              <Image
+                src="/images/huseyin-pp.jpg"
+                alt="Hüseyin Karataş"
+                width={40}
+                height={40}
+                className="size-10 rounded-full object-cover"
+              />
               <span className="font-display text-sm font-semibold text-white">Huseyin Karatas</span>
             </Link>
             <button
