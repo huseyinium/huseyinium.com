@@ -25,7 +25,7 @@ export const EXPERIENCE: ExperienceCompany[] = [
     roles: [
       {
         title: 'Co-Founder & CEO & Founding Engineer',
-        period: 'Apr 2026 - Present · 4 mos',
+        period: 'Apr 2026 - Present · 9 mos',
         description: '',
       },
     ],
