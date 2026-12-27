@@ -46,54 +46,9 @@ export interface Project {
 
 export const PROJECTS: Project[] = [
   {
-    id: 'gitpsycho',
-    title: 'GitPsycho',
-    description:
-      'A CLI tool that gives a "psychological profile" of a GitHub repository based on its commit history.',
-    category: 'personal',
-    scope: 'Backend',
-    stack: [
-      'TypeScript',
-      'Claude API',
-      'Claude Code',
-      "Garry Tan's gstack",
-      'Git',
-      'GitHub',
-      'npm',
-    ],
-    coverImage: '/images/projects/gitpsycho.png',
-    websiteUrl: '',
-    githubUrl: '',
-    featured: false,
-    startDate: '2026-06',
-  },
-  {
-    id: 'fstack',
-    title: 'fstack',
-    description:
-      'Claude Code skill suite that lets non-technical founders load persistent company context into tools.',
-    category: 'personal',
-    scope: 'Backend',
-    // DONE
-    stack: [
-      'TypeScript',
-      'Claude API',
-      'Claude Code',
-      "Garry Tan's gstack",
-      'Git',
-      'GitHub',
-      'npm',
-    ],
-    coverImage: '/images/projects/fstack.png',
-    websiteUrl: '',
-    githubUrl: '',
-    featured: false,
-    startDate: '2026-06',
-  },
-  {
     id: 'arcy-ai',
     title: 'ARCY AI',
-    description: 'AI agent layer for B2B software products that prevents churn before it happens.',
+    description: 'The self-driving customer agent that gets better at your product every day.',
     longDescription: '',
     category: 'startup',
     scope: 'Full-Stack',
@@ -132,9 +87,9 @@ export const PROJECTS: Project[] = [
       'ESLint',
       'PostCSS',
     ],
-    coverImage: '/images/projects/arcy-ai.jpg',
+    coverImage: '/images/projects/arcy-new.png',
     githubUrl: '',
-    websiteUrl: 'https://arcy.ai',
+    websiteUrl: 'https://arcyai.com',
     liveDemoUrl: 'https://demo.arcyai.com',
     achievements: [
       {
