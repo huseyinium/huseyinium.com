@@ -182,168 +182,163 @@ export function ProjectCard({
         </div>
         <ProjectDescription text={project.description} />
 
-        <div className="mt-auto flex flex-col gap-3">
-          {showTechStack && (
-            <div className="pt-1">
-              <span className="inline-flex items-center gap-1 mb-1.5 font-mono text-[10px] uppercase tracking-wide text-(--color-text-muted)">
-                <Layers className="size-3" aria-hidden="true" />
-                {project.scope}
-              </span>
-              <div className="flex flex-wrap gap-1">
-                {visibleStack.map((tech, i) => {
-                  const logo = techLogo(tech)
-                  if (!logo) {
-                    return (
-                      <Badge
-                        key={`${tech}-${i}`}
-                        variant="outline"
-                        className="text-(--color-text-muted)"
-                      >
-                        {tech}
-                      </Badge>
-                    )
-                  }
+        {(project.websiteUrl ||
+          project.liveDemoUrl ||
+          project.githubUrl ||
+          project.appStoreUrl ||
+          project.googlePlayUrl) && (
+          <div className="flex flex-wrap gap-2">
+            {project.websiteUrl && (
+              <Button
+                render={
+                  <Link href={project.websiteUrl} target="_blank" rel="noopener noreferrer" />
+                }
+                nativeButton={false}
+                variant="secondary"
+                className={PROJECT_LINK_BUTTON_CLASS}
+                size="sm"
+              >
+                <ExternalLink className="size-3.5" aria-hidden="true" />
+                Website
+              </Button>
+            )}
+            {project.liveDemoUrl && (
+              <Button
+                render={
+                  <Link href={project.liveDemoUrl} target="_blank" rel="noopener noreferrer" />
+                }
+                nativeButton={false}
+                variant="secondary"
+                className={PROJECT_LINK_BUTTON_CLASS}
+                size="sm"
+              >
+                <MonitorPlay className="size-3.5" aria-hidden="true" />
+                Live Demo
+              </Button>
+            )}
+            {/*     {project.githubUrl && (
+              <Button
+                render={
+                  <Link href={project.githubUrl} target="_blank" rel="noopener noreferrer" />
+                }
+                nativeButton={false}
+                variant="secondary"
+                className={PROJECT_LINK_BUTTON_CLASS}
+                size="sm"
+              >
+                <Image
+                  src="/logos/svg/github.svg"
+                  alt=""
+                  width={14}
+                  height={14}
+                  className="size-4.5"
+                  aria-hidden="true"
+                />
+                GitHub
+              </Button>
+            )} */}
+            {project.appStoreUrl && (
+              <Button
+                render={
+                  <Link href={project.appStoreUrl} target="_blank" rel="noopener noreferrer" />
+                }
+                nativeButton={false}
+                variant="secondary"
+                className={PROJECT_LINK_BUTTON_CLASS}
+                size="sm"
+              >
+                <Image
+                  src="/logos/svg/app-store.svg"
+                  alt=""
+                  width={14}
+                  height={14}
+                  className="size-4.5"
+                  aria-hidden="true"
+                />
+                App Store
+              </Button>
+            )}
+            {project.googlePlayUrl && (
+              <Button
+                render={
+                  <Link href={project.googlePlayUrl} target="_blank" rel="noopener noreferrer" />
+                }
+                nativeButton={false}
+                variant="secondary"
+                className={PROJECT_LINK_BUTTON_CLASS}
+                size="sm"
+              >
+                <Image
+                  src="/logos/svg/google-play-store.svg"
+                  alt=""
+                  width={14}
+                  height={14}
+                  className="size-4.5"
+                  aria-hidden="true"
+                />
+                Google Play
+              </Button>
+            )}
+          </div>
+        )}
+
+        {showTechStack && (
+          <div className="mt-auto pt-1">
+            <span className="inline-flex items-center gap-1 mb-1.5 font-mono text-[10px] uppercase tracking-wide text-(--color-text-muted)">
+              <Layers className="size-3" aria-hidden="true" />
+              {project.scope}
+            </span>
+            <div className="flex flex-wrap gap-1">
+              {visibleStack.map((tech, i) => {
+                const logo = techLogo(tech)
+                if (!logo) {
                   return (
-                    <Tooltip key={`${tech}-${i}`}>
-                      <TooltipTrigger
-                        render={
-                          <Badge
-                            variant="outline"
-                            className="size-9 p-1! text-(--color-text-muted)"
-                          >
-                            <Image
-                              src={logo}
-                              alt={tech}
-                              width={16}
-                              height={16}
-                              className="size-9 object-contain"
-                            />
-                          </Badge>
-                        }
-                      />
-                      <TooltipContent>{tech}</TooltipContent>
-                    </Tooltip>
+                    <Badge
+                      key={`${tech}-${i}`}
+                      variant="outline"
+                      className="text-(--color-text-muted)"
+                    >
+                      {tech}
+                    </Badge>
                   )
-                })}
-                {hiddenStack.length > 0 && (
-                  <Tooltip>
+                }
+                return (
+                  <Tooltip key={`${tech}-${i}`}>
                     <TooltipTrigger
                       render={
-                        <Badge
-                          variant="outline"
-                          className="size-9 justify-center p-1! text-xs text-(--color-text-muted)"
-                        >
-                          +{hiddenStack.length}
+                        <Badge variant="outline" className="size-9 p-1! text-(--color-text-muted)">
+                          <Image
+                            src={logo}
+                            alt={tech}
+                            width={16}
+                            height={16}
+                            className="size-9 object-contain"
+                          />
                         </Badge>
                       }
                     />
-                    <TooltipContent>{hiddenStack.join(', ')}</TooltipContent>
+                    <TooltipContent>{tech}</TooltipContent>
                   </Tooltip>
-                )}
-              </div>
-            </div>
-          )}
-
-          {(project.websiteUrl ||
-            project.liveDemoUrl ||
-            project.githubUrl ||
-            project.appStoreUrl ||
-            project.googlePlayUrl) && (
-            <div className="flex flex-wrap gap-2">
-              {project.websiteUrl && (
-                <Button
-                  render={
-                    <Link href={project.websiteUrl} target="_blank" rel="noopener noreferrer" />
-                  }
-                  nativeButton={false}
-                  variant="secondary"
-                  className={PROJECT_LINK_BUTTON_CLASS}
-                  size="sm"
-                >
-                  <ExternalLink className="size-3.5" aria-hidden="true" />
-                  Website
-                </Button>
-              )}
-              {project.liveDemoUrl && (
-                <Button
-                  render={
-                    <Link href={project.liveDemoUrl} target="_blank" rel="noopener noreferrer" />
-                  }
-                  nativeButton={false}
-                  variant="secondary"
-                  className={PROJECT_LINK_BUTTON_CLASS}
-                  size="sm"
-                >
-                  <MonitorPlay className="size-3.5" aria-hidden="true" />
-                  Live Demo
-                </Button>
-              )}
-              {/*     {project.githubUrl && (
-                <Button
-                  render={
-                    <Link href={project.githubUrl} target="_blank" rel="noopener noreferrer" />
-                  }
-                  nativeButton={false}
-                  variant="secondary"
-                  className={PROJECT_LINK_BUTTON_CLASS}
-                  size="sm"
-                >
-                  <Image
-                    src="/logos/svg/github.svg"
-                    alt=""
-                    width={14}
-                    height={14}
-                    className="size-4.5"
-                    aria-hidden="true"
+                )
+              })}
+              {hiddenStack.length > 0 && (
+                <Tooltip>
+                  <TooltipTrigger
+                    render={
+                      <Badge
+                        variant="outline"
+                        className="size-9 justify-center p-1! text-xs text-(--color-text-muted)"
+                      >
+                        +{hiddenStack.length}
+                      </Badge>
+                    }
                   />
-                  GitHub
-                </Button>
-              )} */}
-              {project.appStoreUrl && (
-                <Button
-                  render={
-                    <Link href={project.appStoreUrl} target="_blank" rel="noopener noreferrer" />
-                  }
-                  nativeButton={false}
-                  variant="secondary"
-                  className={PROJECT_LINK_BUTTON_CLASS}
-                  size="sm"
-                >
-                  <Image
-                    src="/logos/svg/app-store.svg"
-                    alt=""
-                    width={14}
-                    height={14}
-                    className="size-4.5"
-                    aria-hidden="true"
-                  />
-                  App Store
-                </Button>
-              )}
-              {project.googlePlayUrl && (
-                <Button
-                  render={
-                    <Link href={project.googlePlayUrl} target="_blank" rel="noopener noreferrer" />
-                  }
-                  nativeButton={false}
-                  variant="secondary"
-                  className={PROJECT_LINK_BUTTON_CLASS}
-                  size="sm"
-                >
-                  <Image
-                    src="/logos/svg/google-play-store.svg"
-                    alt=""
-                    width={14}
-                    height={14}
-                    className="size-4.5"
-                    aria-hidden="true"
-                  />
-                  Google Play
-                </Button>
+                  <TooltipContent>{hiddenStack.join(', ')}</TooltipContent>
+                </Tooltip>
               )}
             </div>
-          )}
-        </div>
+          </div>
+        )}
       </CardContent>
     </Card>
   )
