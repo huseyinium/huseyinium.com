@@ -81,7 +81,7 @@ export function HeroContent() {
                 Book a call
               </Link>
               <a
-                href="mailto:huseyinium.biz@gmail.com"
+                href="mailto:huseyin@arcyai.com"
                 className="rounded-full border border-white/20 bg-black/40 px-5 py-2.5 text-sm font-medium text-white backdrop-blur-md transition-colors hover:bg-black/55"
               >
                 Email me

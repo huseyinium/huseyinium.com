@@ -4,7 +4,7 @@ import Link from 'next/link'
 
 // import { ContactForm } from './ContactForm'
 
-const CONTACT_EMAIL = 'huseyinium.biz@gmail.com'
+const CONTACT_EMAIL = 'huseyin@arcyai.com'
 
 function IconLinkedin() {
   return (
